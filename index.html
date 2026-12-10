@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARCVM PACIS — L'Énigme d'Horace (Odes, IV, 15)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #15120f;
+      --bg-marble: #f6f1e7;
+      --bg-parchment: #efe6d5;
+      --bg-card: #fbf8f1;
+      --ink-main: #231d18;
+      --ink-muted: #5e5246;
+      --imperial-red: #8c1d18;
+      --imperial-red-dark: #63120e;
+      --imperial-gold: #b8892d;
+      --imperial-gold-light: #e7c97f;
+      --laurel-green: #2d5a3c;
+      --laurel-bg: #e4f0e8;
+      --border-stone: #d5c7b2;
+      --shadow-soft: 0 10px 30px rgba(21, 18, 15, 0.14);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-marble);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(184, 137, 45, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(140, 29, 24, 0.07), transparent 45%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    h1, h2, h3, .roman-font {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.03em;
+    }
+
+    .latin-poem {
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.68;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #1d1713 0%, #2d221b 60%, #421714 100%);
+      color: #f8f2e6;
+      border-bottom: 3px solid var(--imperial-gold);
+      padding: 0.85rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--imperial-gold-light), var(--imperial-gold));
+      color: #1d1713;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 0 12px rgba(231, 201, 127, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--imperial-gold-light);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #d6c8b4;
+    }
+
+    .hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(231, 201, 127, 0.35);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: #f8f2e6;
+    }
+
+    .hud-pill strong {
+      color: var(--imperial-gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-ghost-light {
+      background: transparent;
+      border: 1px solid rgba(231, 201, 127, 0.45);
+      color: var(--imperial-gold-light);
+      border-radius: 8px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(231, 201, 127, 0.16);
+    }
+
+    /* Progress Bar */
+    .seals-bar {
+      max-width: 1320px;
+      margin: 1.1rem auto 0;
+      padding: 0 1.25rem;
+    }
+
+    .seals-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.55rem;
+    }
+
+    .seal-step {
+      background: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .seal-step.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    .seal-step.active {
+      border-color: var(--imperial-red);
+      background: #fffdf9;
+      color: var(--ink-main);
+      box-shadow: 0 4px 12px rgba(140, 29, 24, 0.12);
+      font-weight: 600;
+    }
+
+    .seal-step.done {
+      border-color: var(--laurel-green);
+      background: var(--laurel-bg);
+      color: var(--laurel-green);
+      font-weight: 600;
+    }
+
+    .seal-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e5dac7;
+      color: var(--ink-main);
+      flex-shrink: 0;
+    }
+
+    .seal-step.active .seal-num {
+      background: var(--imperial-red);
+      color: #fff;
+    }
+
+    .seal-step.done .seal-num {
+      background: var(--laurel-green);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    .workspace {
+      max-width: 1320px;
+      margin: 1.1rem auto 2.5rem;
+      padding: 0 1.25rem;
+      display: grid;
